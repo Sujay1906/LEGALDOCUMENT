@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Comments | LexFlow Legal{% endblock %}
+{% block page_title %}Review Comments & Notes{% endblock %}
+{% block page_subtitle %}Centralized legal discussion log across all active documents{% endblock %}
+
+{% block content %}
+<div class="comments-layout">
+    <!-- Post a New Comment Card -->
+    <section class="card comment-compose-card">
+        <div class="card-header">
+            <div>
+                <h3>Add Review Comment</h3>
+                <p class="card-subtitle">Attach feedback or clause notes to any document</p>
+            </div>
+        </div>
+        <form id="pageCommentForm">
+            <div class="form-group">
+                <label for="commentDocSelect">Select Document <span class="required">*</span></label>
+                <select id="commentDocSelect" class="form-control" required>
+                    <option value="">Choose a document...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="commentReviewerSelect">Comment Author</label>
+                <select id="commentReviewerSelect" class="form-control">
+                    <option value="">Legal Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="commentContentInput">Comment / Legal Note <span class="required">*</span></label>
+                <textarea id="commentContentInput" class="form-control" rows="4" placeholder="Enter clause feedback, risk notes, or approval conditions..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Post Comment</button>
+        </form>
+    </section>
+
+    <!-- Comments Feed -->
+    <section class="card">
+        <div class="card-header">
+            <div>
+                <h3>All Comments</h3>
+                <p class="card-subtitle">Filter discussion by document or keyword</p>
+            </div>
+        </div>
+        <div class="filter-bar" style="margin-bottom: 16px;">
+            <div class="search-box">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="commentSearchInput" class="form-control" placeholder="Search comments, authors, or document titles...">
+            </div>
+            <select id="commentFilterDoc" class="form-control" style="max-width: 240px;">
+                <option value="">All Documents</option>
+            </select>
+        </div>
+        <div id="allCommentsList" class="comments-feed">
+            <p class="empty-cell">Loading comments...</p>
+        </div>
+    </section>
+</div>
+{% endblock %}

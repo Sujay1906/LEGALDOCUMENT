@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Activity History | LexFlow Legal{% endblock %}
+{% block page_title %}Audit & Activity History{% endblock %}
+{% block page_subtitle %}Immutable chronological log of all document, review, tag, and team actions{% endblock %}
+
+{% block content %}
+<section class="card filter-card">
+    <div class="filter-bar">
+        <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="historySearchInput" class="form-control" placeholder="Search by document title, details, or actor...">
+        </div>
+        <div class="filter-controls">
+            <select id="historyActionFilter" class="form-control">
+                <option value="">All Action Types</option>
+                <option value="Created">Created</option>
+                <option value="Status Changed">Status Changed</option>
+                <option value="Approved">Approved</option>
+                <option value="Reviewer Assigned">Reviewer Assigned</option>
+                <option value="Comment Added">Comment Added</option>
+                <option value="Tag Added">Tag Added</option>
+                <option value="Tag Removed">Tag Removed</option>
+                <option value="Edited">Edited</option>
+                <option value="Deleted">Deleted</option>
+            </select>
+            <button type="button" id="resetHistoryBtn" class="btn btn-secondary">Reset</button>
+        </div>
+    </div>
+</section>
+
+<section class="card" style="margin-top: 20px;">
+    <div class="card-header">
+        <div>
+            <h3>Audit Trail</h3>
+            <p class="card-subtitle"><span id="historyCount">0</span> recorded events</p>
+        </div>
+        <a href="/api/export/history" class="btn btn-secondary btn-sm">Export CSV</a>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                    <th>Document / Target</th>
+                    <th>Details</th>
+                    <th>Performed By</th>
+                </tr>
+            </thead>
+            <tbody id="historyTableBody">
+                <tr>
+                    <td colspan="5" class="empty-cell">Loading activity history...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

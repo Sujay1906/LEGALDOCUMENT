@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LexFlow Legal{% endblock %}
+{% block page_title %}Executive Dashboard{% endblock %}
+{% block page_subtitle %}Real-time overview of legal document reviews, urgent tasks, and team activity{% endblock %}
+
+{% block content %}
+<!-- KPI Stat Cards -->
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon stat-icon-navy">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Total Documents</span>
+            <strong id="statTotal" class="stat-value">0</strong>
+            <span class="stat-meta" id="statInReviewMeta">0 currently in review</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon stat-icon-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Pending Reviews</span>
+            <strong id="statPending" class="stat-value">0</strong>
+            <span class="stat-meta">Awaiting initial counsel review</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon stat-icon-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Approved Documents</span>
+            <strong id="statApproved" class="stat-value">0</strong>
+            <span class="stat-meta">Cleared for execution</span>
+        </div>
+    </div>
+
+    <div class="stat-card stat-card-accent">
+        <div class="stat-icon stat-icon-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">High-Priority / Urgent</span>
+            <strong id="statUrgent" class="stat-value">0</strong>
+            <span class="stat-meta" id="statChangesMeta">0 requiring changes</span>
+        </div>
+    </div>
+</section>
+
+<!-- Main Dashboard Grid -->
+<section class="dashboard-grid">
+    <!-- Urgent / Immediate Attention Table -->
+    <div class="card card-span-2">
+        <div class="card-header">
+            <div>
+                <h3>Documents Requiring Immediate Attention</h3>
+                <p class="card-subtitle">High-priority or changes-required items not yet approved</p>
+            </div>
+            <a href="/documents" class="btn btn-secondary btn-sm">View All Documents</a>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Category</th>
+                        <th>Reviewer</th>
+                        <th>Due Date</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th class="text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="urgentDocsBody">
+                    <tr>
+                        <td colspan="7" class="empty-cell">Loading urgent documents...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Activity Feed -->
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Recent Activity</h3>
+                <p class="card-subtitle">Latest workflow & audit events</p>
+            </div>
+            <a href="/history" class="link-accent">Full Log</a>
+        </div>
+        <div id="recentActivityList" class="timeline-list">
+            <p class="empty-cell">Loading recent activity...</p>
+        </div>
+    </div>
+</section>
+
+<!-- Status Analytics & Category Breakdown -->
+<section class="analytics-grid" style="margin-top: 24px;">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Review Pipeline Analytics</h3>
+                <p class="card-subtitle">Live distribution across review stages</p>
+            </div>
+        </div>
+        <div id="statusStackedBar" class="stacked-bar"></div>
+        <div id="statusAnalyticsLegend" class="status-analytics-grid"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Portfolio by Legal Category</h3>
+                <p class="card-subtitle">Distribution across practice areas</p>
+            </div>
+        </div>
+        <div id="categoryBreakdown" class="category-bars"></div>
+    </div>
+</section>
+{% endblock %}

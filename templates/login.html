@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | LexFlow Legal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-shell">
+        <div class="auth-hero">
+            <div class="sidebar-brand" style="padding: 0; border: none; margin-bottom: 28px;">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18"></path>
+                        <path d="M5 7h14"></path>
+                        <path d="M3 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"></path>
+                        <path d="M17 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"></path>
+                        <path d="M8 21h8"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">LexFlow</span>
+                    <span class="brand-tagline">Legal Review Suite</span>
+                </div>
+            </div>
+            <h1>Streamline Legal Document Reviews & Compliance</h1>
+            <p class="auth-hero-sub">
+                Assign legal counsel, track approval stages, flag overdue contracts, and maintain a complete audit trail in one modern workspace.
+            </p>
+            <div class="auth-feature-list">
+                <div class="auth-feature-item">
+                    <span class="dot dot-approved"></span>
+                    <span>Role-based workspace for Legal Admins & Reviewers</span>
+                </div>
+                <div class="auth-feature-item">
+                    <span class="dot dot-review"></span>
+                    <span>Real-time review pipeline, tags & clause comments</span>
+                </div>
+                <div class="auth-feature-item">
+                    <span class="dot dot-pending"></span>
+                    <span>Due-date SLA tracking & one-click CSV audit exports</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button type="button" id="tabSignIn" class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</button>
+                <button type="button" id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+            </div>
+
+            <div id="authError" class="auth-error" style="display: none;"></div>
+
+            <!-- Sign In Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Work Email</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="admin@lexflow.legal" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In to Workspace</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" class="form-control" placeholder="e.g., Adv. Arjun Mehta" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Work Email</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="arjun@lexflow.legal" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters" minlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Role</label>
+                        <select id="regRole" class="form-control">
+                            <option value="Reviewer">Reviewer</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Create Account & Enter</button>
+            </form>
+
+            <div class="demo-login-box">
+                <span class="demo-login-label">Quick Demo Access</span>
+                <div class="demo-login-btns">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="demoLogin('admin@lexflow.legal', 'admin123')">
+                        Demo: Legal Admin
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="demoLogin('meera@lexflow.legal', 'review123')">
+                        Demo: Reviewer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchAuthTab(mode) {
+            const isSignIn = mode === "signin";
+            document.getElementById("loginForm").style.display = isSignIn ? "block" : "none";
+            document.getElementById("registerForm").style.display = isSignIn ? "none" : "block";
+            document.getElementById("tabSignIn").classList.toggle("active", isSignIn);
+            document.getElementById("tabRegister").classList.toggle("active", !isSignIn);
+            document.getElementById("authError").style.display = "none";
+        }
+
+        function showAuthError(msg) {
+            const box = document.getElementById("authError");
+            box.textContent = msg;
+            box.style.display = "block";
+        }
+
+        async function demoLogin(email, password) {
+            document.getElementById("loginEmail").value = email;
+            document.getElementById("loginPassword").value = password;
+            await submitLogin(email, password);
+        }
+
+        async function submitLogin(email, password) {
+            try {
+                const res = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showAuthError(data.error || "Login failed.");
+                    return;
+                }
+                window.location.href = "/";
+            } catch (err) {
+                showAuthError("Network error. Please try again.");
+            }
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await submitLogin(
+                document.getElementById("loginEmail").value.trim(),
+                document.getElementById("loginPassword").value
+            );
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch("/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: document.getElementById("regName").value.trim(),
+                        email: document.getElementById("regEmail").value.trim(),
+                        password: document.getElementById("regPassword").value,
+                        role: document.getElementById("regRole").value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    showAuthError(data.error || "Registration failed.");
+                    return;
+                }
+                window.location.href = "/";
+            } catch (err) {
+                showAuthError("Network error. Please try again.");
+            }
+        });
+    </script>
+</body>
+</html>

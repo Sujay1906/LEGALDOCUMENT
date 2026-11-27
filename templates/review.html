@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Review Workflow | LexFlow Legal{% endblock %}
+{% block page_title %}Review Workflow Pipeline{% endblock %}
+{% block page_subtitle %}Track document progress across legal review stages and update statuses inline{% endblock %}
+
+{% block content %}
+<section class="workflow-toolbar">
+    <div class="search-box" style="max-width: 340px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="workflowSearchInput" class="form-control" placeholder="Filter pipeline by document title...">
+    </div>
+    <div class="workflow-legend">
+        <span class="legend-item"><span class="dot dot-pending"></span> Pending</span>
+        <span class="legend-item"><span class="dot dot-review"></span> In Review</span>
+        <span class="legend-item"><span class="dot dot-changes"></span> Changes Required</span>
+        <span class="legend-item"><span class="dot dot-approved"></span> Approved</span>
+    </div>
+</section>
+
+<section class="kanban-board">
+    <div class="kanban-col">
+        <div class="kanban-col-header col-pending">
+            <div class="col-title-wrap">
+                <span class="dot dot-pending"></span>
+                <h3>Pending</h3>
+            </div>
+            <span id="countPending" class="col-count">0</span>
+        </div>
+        <div id="colPending" class="kanban-cards"></div>
+    </div>
+
+    <div class="kanban-col">
+        <div class="kanban-col-header col-review">
+            <div class="col-title-wrap">
+                <span class="dot dot-review"></span>
+                <h3>In Review</h3>
+            </div>
+            <span id="countInReview" class="col-count">0</span>
+        </div>
+        <div id="colInReview" class="kanban-cards"></div>
+    </div>
+
+    <div class="kanban-col">
+        <div class="kanban-col-header col-changes">
+            <div class="col-title-wrap">
+                <span class="dot dot-changes"></span>
+                <h3>Changes Required</h3>
+            </div>
+            <span id="countChanges" class="col-count">0</span>
+        </div>
+        <div id="colChanges" class="kanban-cards"></div>
+    </div>
+
+    <div class="kanban-col">
+        <div class="kanban-col-header col-approved">
+            <div class="col-title-wrap">
+                <span class="dot dot-approved"></span>
+                <h3>Approved</h3>
+            </div>
+            <span id="countApproved" class="col-count">0</span>
+        </div>
+        <div id="colApproved" class="kanban-cards"></div>
+    </div>
+</section>
+{% endblock %}

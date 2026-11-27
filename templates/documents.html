@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Documents | LexFlow Legal{% endblock %}
+{% block page_title %}Document Repository{% endblock %}
+{% block page_subtitle %}Search, filter, assign, tag, and manage all legal documents{% endblock %}
+
+{% block content %}
+<!-- Search & Filter Toolbar -->
+<section class="card filter-card">
+    <div class="filter-bar">
+        <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="docSearchInput" class="form-control" placeholder="Search documents by title or description...">
+        </div>
+        <div class="filter-controls">
+            <select id="filterStatus" class="form-control">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Review">In Review</option>
+                <option value="Changes Required">Changes Required</option>
+                <option value="Approved">Approved</option>
+            </select>
+            <select id="filterCategory" class="form-control">
+                <option value="">All Categories</option>
+                <option value="Contract">Contract</option>
+                <option value="NDA">NDA</option>
+                <option value="Compliance">Compliance</option>
+                <option value="Corporate Policy">Corporate Policy</option>
+                <option value="Employment">Employment</option>
+                <option value="IP & Licensing">IP & Licensing</option>
+                <option value="Litigation">Litigation</option>
+            </select>
+            <select id="filterPriority" class="form-control">
+                <option value="">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+            <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+        </div>
+    </div>
+</section>
+
+<!-- Documents Table -->
+<section class="card" style="margin-top: 20px;">
+    <div class="card-header">
+        <div>
+            <h3>All Legal Documents</h3>
+            <p class="card-subtitle"><span id="docResultCount">0</span> documents matching current filters</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <a href="/api/export/documents" class="btn btn-secondary btn-sm">Export CSV</a>
+            <button class="btn btn-primary btn-sm" onclick="openDocumentModal()">+ Add Document</button>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Title & Tags</th>
+                    <th>Category</th>
+                    <th>Assigned Reviewer</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="documentsTableBody">
+                <tr>
+                    <td colspan="7" class="empty-cell">Loading documents...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
